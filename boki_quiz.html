@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Boki Quiz</title>
+<style>
+body{
+font-family:sans-serif;
+text-align:center;
+margin-top:50px;
+}
+button{
+padding:10px 20px;
+margin:10px;
+font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>簿記 五大要素クイズ</h1>
+
+<h2 id="question"></h2>
+
+<div id="buttons"></div>
+
+<h3 id="result"></h3>
+<p id="score"></p>
+
+<script>
+
+const questions = [
+{q:"現金",a:"資産",e:"会社のお金だから資産"},
+{q:"売掛金",a:"資産",e:"将来お金を受け取る権利"},
+{q:"普通預金",a:"資産",e:"銀行にあるお金"},
+{q:"備品",a:"資産",e:"会社が持つ物"},
+{q:"土地",a:"資産",e:"会社の財産"},
+{q:"買掛金",a:"負債",e:"仕入代金の未払い"},
+{q:"未払金",a:"負債",e:"まだ払ってないお金"},
+{q:"借入金",a:"負債",e:"借りたお金"},
+{q:"資本金",a:"純資産",e:"会社の元手"},
+{q:"売上",a:"収益",e:"会社が稼いだお金"},
+{q:"受取利息",a:"収益",e:"利息収入"},
+{q:"仕入",a:"費用",e:"商品の仕入れ"},
+{q:"給料",a:"費用",e:"従業員の給与"},
+{q:"通信費",a:"費用",e:"電話代など"},
+{q:"水道光熱費",a:"費用",e:"電気代など"}
+];
+
+let remaining = [...questions];
+let score = 0;
+
+function nextQuestion(){
+
+if(remaining.length===0){
+document.getElementById("question").innerText="終了!";
+return;
+}
+
+let index = Math.floor(Math.random()*remaining.length);
+current = remaining[index];
+remaining.splice(index,1);
+
+document.getElementById("question").innerText=current.q;
+
+const choices=["資産","負債","純資産","収益","費用"];
+
+let html="";
+
+choices.forEach(c=>{
+html+=`<button onclick="answer('${c}')">${c}</button>`;
+});
+
+document.getElementById("buttons").innerHTML=html;
+
+document.getElementById("result").innerText="";
+document.getElementById("score").innerText="正解:"+score;
+}
+
+function answer(choice){
+
+if(choice===current.a){
+score++;
+document.getElementById("result").innerText="正解！";
+}else{
+document.getElementById("result").innerText=
+"不正解: "+current.e;
+}
+
+nextQuestion();
+
+}
+
+nextQuestion();
+
+</script>
+
+</body>
+</html>
